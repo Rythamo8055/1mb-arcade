@@ -693,6 +693,7 @@ state.
 ## Video
 
 - [videos/all-100-games-60fps.mp4](videos/all-100-games-60fps.mp4) — all 100 games, 1280×720 at 60 fps, four seconds each (400 s, 24,000 frames, 217 MB).
+- [videos/all-100-games-60fps-2x.mp4](videos/all-100-games-60fps-2x.mp4) — 2× speed version (200 s, 12,000 frames, 96 MB).
 - [videos/all-100-games-contact-sheet.png](videos/all-100-games-contact-sheet.png) — ten-frame verification sheet sampled across the full run.
 - [videos/clips/](videos/clips/) — 100 individual 4-second clips plus `index.csv` and `README.md` for editing.
 
