@@ -43,4 +43,7 @@ project. The base character remains Eris's work.
 - The final game will reuse size-discipline lessons from *Out on Parole*
   (raylib, LZMA, procedural textures), but this project is not a fork of it.
 
-This is a planning/prototype repository. No public release has been made.
+The 100-game build, the Linux binary and the Windows executable are published
+in this repository. Raw Eris template files and packed atlases remain untracked;
+the character prototype expects `ERIS_DIR` to point at a local copy of the
+template. No Eris art is redistributed here.
