@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1MB Arcade — Character Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div>
+      <div class="brand">1MB <span>ARCADE</span></div>
+      <div class="tagline">Character Lab · one body, eight moves, one hundred games</div>
+    </div>
+    <div class="status">prototype 01</div>
+  </header>
+
+  <main class="layout">
+
+    <section class="panel stage-panel">
+      <div class="stage-wrap">
+        <canvas id="stage" width="480" height="270"></canvas>
+        <div id="quip" class="quip"></div>
+      </div>
+
+      <div class="stage-bar">
+        <div class="group">
+          <span class="label">Action</span>
+          <div id="actions" class="chips actions">
+            <button data-action="idle" class="active">Idle</button>
+            <button data-action="walk">Walk</button>
+            <button data-action="run">Run</button>
+            <button data-action="jump">Jump</button>
+            <button data-action="punch">Punch</button>
+            <button data-action="hit">Hit</button>
+            <button data-action="interact">Interact</button>
+            <button data-action="rotate">Rotate</button>
+          </div>
+        </div>
+
+        <div class="group dir-group">
+          <span class="label">Facing</span>
+          <div id="dirs" class="dpad">
+            <button data-dir="3" aria-label="Up left">↖</button>
+            <button data-dir="4" aria-label="Up">↑</button>
+            <button data-dir="5" aria-label="Up right">↗</button>
+            <button data-dir="2" aria-label="Left">←</button>
+            <span class="dpad-center">8</span>
+            <button data-dir="6" aria-label="Right">→</button>
+            <button data-dir="1" aria-label="Down left">↙</button>
+            <button data-dir="0" aria-label="Down">↓</button>
+            <button data-dir="7" aria-label="Down right">↘</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel controls">
+      <section class="control-section">
+        <h2>Personality</h2>
+        <p class="hint">Changes idle feel, timing, quips, palette and default look.</p>
+        <div id="personalities" class="cards">
+          <button data-personality="sunny" class="personality active">
+            <span class="swatch sunny"></span>
+            <strong>Sunny</strong>
+            <small>cheerful · bouncy</small>
+          </button>
+          <button data-personality="rusty" class="personality">
+            <span class="swatch rusty"></span>
+            <strong>Rusty</strong>
+            <small>grumpy · heavy</small>
+          </button>
+          <button data-personality="nia" class="personality">
+            <span class="swatch nia"></span>
+            <strong>Nia</strong>
+            <small>nervous · fast</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <h2>Hair</h2>
+        <div id="hairs" class="chips">
+          <button data-hair="short" class="active">Short</button>
+          <button data-hair="bob">Bob</button>
+          <button data-hair="ponytail">Ponytail</button>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <h2>Outfit</h2>
+        <div id="outfits" class="chips">
+          <button data-outfit="tee" class="active">Tee</button>
+          <button data-outfit="hoodie">Hoodie</button>
+          <button data-outfit="overalls">Overalls</button>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <h2>Face</h2>
+        <div id="faces" class="chips">
+          <button data-face="neutral">Neutral</button>
+          <button data-face="happy" class="active">Happy</button>
+          <button data-face="angry">Angry</button>
+          <button data-face="surprised">Surprised</button>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <h2>Lab tools</h2>
+        <div class="row">
+          <div class="seg">
+            <button data-scale="2">2×</button>
+            <button data-scale="3">3×</button>
+            <button data-scale="5" class="active">5×</button>
+          </div>
+          <button id="randomize" class="primary">Surprise me</button>
+        </div>
+        <div class="code-row">
+          <span class="label">Code</span>
+          <code id="code">SUN-SHORT-TEE-HAPPY</code>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <section class="panel lineup-panel">
+    <div class="lineup-head">
+      <div>
+        <h2>Lineup</h2>
+        <p class="hint">Three personalities × three outfits. Hairstyles rotate down the rows.</p>
+      </div>
+      <div class="seg" id="lineup-scale">
+        <button data-lineup-scale="2">2×</button>
+        <button data-lineup-scale="3" class="active">3×</button>
+      </div>
+    </div>
+    <div id="lineup" class="lineup"></div>
+  </section>
+
+  <footer class="foot">
+    <div id="size">Calculating prototype payload…</div>
+    <div>Base: Eris Esra's Character Template 4.2 · prototype only · art licence: no reupload/repackage</div>
+  </footer>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

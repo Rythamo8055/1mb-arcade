@@ -1,0 +1,22 @@
+# Eris-derived character art is licensed for use in games, not for reupload
+# as an asset pack. Keep it out of any public repository.
+prototype/web/assets/
+prototype/lineup-*.png
+prototype/preview.png
+
+# Local build artifacts
+classics/build/
+classics/win/raylib-src/
+classics/win/tmp/
+classics/rl-trim/*.o
+classics/rl-trim/src/*.o
+classics/rl-trim/src/libraylib.a
+
+# The 456 MB all-games capture is a GitHub Release asset, not a git blob.
+classics/videos/*.mp4
+
+# OS noise
+.DS_Store
+
+# Local study clone — all rights reserved, do not publish
+reference/TinyCode/

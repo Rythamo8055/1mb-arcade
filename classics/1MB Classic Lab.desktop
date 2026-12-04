@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=1MB Classic Lab
+Comment=Play 100 pastel arcade games, including the Classic 10, Sky Drift and local 2P
+Exec=sh -c 'cd "$(dirname "$1")" && exec ./play.sh' sh %k
+Terminal=false
+Categories=Game;ArcadeGame;
