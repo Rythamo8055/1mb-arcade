@@ -2411,39 +2411,55 @@ static void launch_game(int i) {
 // and pipe 1280x720 RGBA frames straight into ffmpeg.
 // ---------------------------------------------------------------------------
 
-static Input demo_input(int f) {
+static Input demo_input(int gi, int f) {
     Input in = { 0 };
 
-    // Keep firing/confirming so shooters, cards and menus react.
-    in.action_down = ((f / 45) & 1) == 0;
-    if (f % 37 == 0) in.action = true;
-    if (f % 64 == 12) in.confirm = true;
+    // Start every clip immediately: confirm/action skip intro cards.
+    if (f < 4 || f % 90 == 0) in.confirm = true;
+    if (f < 2 || f % 24 == 0) in.action = true;
+    in.action_down = (f % 48) < 20;
 
-    // Sweep the d-pad so movement games actually move.
-    int dir = (f / 22) % 4;
-    in.left = dir == 0;
-    in.right = dir == 1;
-    in.up = dir == 2;
-    in.down = dir == 3;
-    in.left_pressed = in.left && (f % 22 == 0);
-    in.right_pressed = in.right && (f % 22 == 0);
-    in.up_pressed = in.up && (f % 22 == 0);
-    in.down_pressed = in.down && (f % 22 == 0);
+    // The pure-3D games are tunnel/FPS/roof games: weave left and right only.
+    // Cycling up/down as well made the ship pin itself to an edge.
+    if (gi >= 55) {
+        int weave = (f / 40) & 1;
+        in.left = weave == 0;
+        in.right = weave == 1;
+        in.left_pressed = in.left && (f % 40 == 0);
+        in.right_pressed = in.right && (f % 40 == 0);
+    } else {
+        // Hold a direction for most of a second before changing it. The old
+        // 0.37 s cycle made 2D characters twitch.
+        int dir = (f / 45) % 4;
+        in.left = dir == 0;
+        in.right = dir == 1;
+        in.up = dir == 2;
+        in.down = dir == 3;
+        in.left_pressed = in.left && (f % 45 == 0);
+        in.right_pressed = in.right && (f % 45 == 0);
+        in.up_pressed = in.up && (f % 45 == 0);
+        in.down_pressed = in.down && (f % 45 == 0);
+    }
 
-    // Pointer games: click around the playfield on a slow cycle.
+    // Pointer games: one click on a slow cycle, not a held button every frame.
     if (f % 48 == 0) {
         static const int gx[6] = { 120, 240, 360, 180, 300, 240 };
         static const int gy[6] = { 70, 135, 200, 100, 170, 135 };
         int k = (f / 48) % 6;
         in.mouse_left = true;
+        in.mouse_down = true;
         in.mouse_gx = (float)gx[k];
         in.mouse_gy = (float)gy[k];
     }
 
-    // The 3D character games read held action + mouse look.
-    in.mouse_x = (float)((f * 3) % 360);
+    // mouse_x is normalised 0..1 in core_input(). A smooth lane target keeps
+    // Sky Drift and other mouse-steered games on the road instead of slamming
+    // to the edge and falling off.
+    in.mouse_x = 0.5f + 0.28f * sinf((float)f * 0.045f);
     in.mouse_moved = true;
-    in.mouse_down = true;
+
+    // Give action games one recovery from a game-over screen mid-clip.
+    if (f == 150) in.restart = true;
     return in;
 }
 
@@ -2455,6 +2471,7 @@ static int record_games(const char *out, int start, int count, int frames) {
     InitWindow(1280, 720, "1MB Arcade - record");
     SetWindowSize(1280, 720);
     SetTargetFPS(0);
+    fit_mode = false; // integer scale: uniform pixel steps, no shimmer
     core_init();
     a_init();
     make_sky_preview();
@@ -2489,7 +2506,7 @@ static int record_games(const char *out, int start, int count, int frames) {
         g->init();
 
         for (int f = 0; f < frames; f++) {
-            Input in = demo_input(f);
+            Input in = demo_input(gi, f);
             g->update(in, 1.0f / 60.0f);
 
             int gw = game_w(g), gh = game_h(g);

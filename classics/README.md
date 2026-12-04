@@ -188,6 +188,8 @@ The built-in attract-mode recorder writes every game to a 60 fps MP4:
 ```
 
 `--record-frames 240` is four seconds per game; the full run is 400 seconds.
+The recorder uses integer scaling, normalized mouse input, held-direction
+steering and frame-rate-independent screen shake so the capture stays stable.
 
 Run:
 
@@ -690,8 +692,9 @@ state.
 
 ## Video
 
-- [videos/all-100-games-60fps.mp4](videos/all-100-games-60fps.mp4) — all 100 games, 1280×720 at 60 fps, four seconds each (400 s, 24,000 frames, 456 MB).
+- [videos/all-100-games-60fps.mp4](videos/all-100-games-60fps.mp4) — all 100 games, 1280×720 at 60 fps, four seconds each (400 s, 24,000 frames, 217 MB).
 - [videos/all-100-games-contact-sheet.png](videos/all-100-games-contact-sheet.png) — ten-frame verification sheet sampled across the full run.
+- [videos/clips/](videos/clips/) — 100 individual 4-second clips plus `index.csv` and `README.md` for editing.
 
 ## Screenshots
 

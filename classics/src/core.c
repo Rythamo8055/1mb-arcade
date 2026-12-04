@@ -28,7 +28,7 @@ Color P_SAGE     = { 128, 168, 146, 255 };
 static unsigned rng_state = 0x9e3779b9u;
 static Texture2D font_tex;
 static bool font_ready;
-static float shake_mag, shake_t;
+static float shake_mag, shake_t, shake_phase;
 static const unsigned char zero_glyph[8] = { 0x3C, 0x66, 0x66, 0x66, 0x66, 0x66, 0x3C, 0x00 };
 
 void core_init(void) {
@@ -224,16 +224,17 @@ void c_shake(float amount) {
 void c_shake_update(float dt) {
     if (shake_t > 0) {
         shake_t -= dt;
+        shake_phase += dt * 93.0f;
         if (shake_t <= 0) { shake_t = 0; shake_mag = 0; }
     }
 }
 
 float c_shake_x(void) {
-    return shake_t > 0 ? sinf((float)GetTime() * 93.0f) * shake_mag : 0;
+    return shake_t > 0 ? sinf(shake_phase) * shake_mag : 0;
 }
 
 float c_shake_y(void) {
-    return shake_t > 0 ? cosf((float)GetTime() * 71.0f) * shake_mag : 0;
+    return shake_t > 0 ? cosf(shake_phase * (71.0f / 93.0f)) * shake_mag : 0;
 }
 
 void c_scanlines(void) {
